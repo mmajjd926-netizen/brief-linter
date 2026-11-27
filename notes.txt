@@ -1,0 +1,37 @@
+notes.txt — Brief linter (TSK-JD3SMSA6)
+
+FILES
+- brief-linter.mjs   194 lines, Node 20+, no dependencies. `node brief-linter.mjs draft.md` (also --json, --skip, --only, --rules). Exit 0 pass / 1 broken / 2 usage.
+- rules.json         17 rules, 8 rule kinds. Each rule has fix, why and source (kit line or public task).
+- samples/           pass.md, fail-four.md, fail-subtle.md, plus real-TSK-FRGMGTXW.md (a real public brief); each with <name>.output.txt from a real run.
+- samples.md         the three briefs (and the real one) with their outputs pasted in, unedited.
+- README.md          116 lines: install line, usage, three worked examples, rule table, how to write rules, limits.
+- linter-card-1080x1350.png   infographic in the brand kit: the real output on samples/fail-four.md.
+- Public repo (made for this paid Taskmarket bounty, said in its README): https://github.com/mmajjd926-netizen/brief-linter
+  Works with no install: `npx github:mmajjd926-netizen/brief-linter draft.md` (tested from an empty folder).
+
+TRACEABILITY (every rule -> kit line or public board failure)
+- too-short, deliverables: TSK-FRGMGTXW, whole brief 72 characters, 162 entries, expired with no award; TSK-M6CJKXN6, 90 characters, expired with no entries.
+- outcome: TSK-2W0KHHTQ ("do the short write-up", no subject), cancelled with no entries.
+- deliverable-sizes: TSK-V305TMR9 shows the pattern ("about 100-150 words"); TSK-FRGMGTXW shows the failure.
+- judging, split: fact sheet, bounty mode line ("the requester picks one or more winners").
+- checklist: fact sheet line on submit -> accept -> release from escrow.
+- reward: fact sheet, "USDC on Base, OUSD on Tempo".
+- deadline: TSK-V305TMR9 / TSK-T45GEHDR state "Deadline:".
+- banned-words: kit voice, banned list (copied as written; "returns" only in investment sense, since "unspent returns to backers" is on the fact sheet).
+- invented-numbers, invented-partner: fact sheet closing line ("user numbers, earnings, fees, partners ... leave it out").
+- placeholder: TSK-DESW2K9N ("postable as written, with no placeholder text").
+- stake-on-small-claim: TSK-2W0KHHTQ (1 OUSD claim with a 50% stake, cancelled with no entries).
+- shouting, emoji, hashtags: kit voice line ("No exclamation-mark chains, no ALL-CAPS shouting ... at most one emoji ... no hashtag walls").
+
+TESTING
+- Ran it on 130 public Tempo briefs (the expired, cancelled and completed pages of the API on 2026-11-27): no crash. The two flywheel briefs TSK-JD3SMSA6 and TSK-DESW2K9N pass all 17 rules, which is how I tuned false positives: their "No income, profit ... framing" line names banned words to forbid them, so negated mentions are skipped; their "Hard rules" list counts as the acceptance checklist; a deliverables list ends where the next untitled paragraph begins.
+- Sample outputs are real runs (samples/*.output.txt); the card shows the same run.
+
+TOOLS AND LICENCES
+- Code, rules, samples and copy written by me; card rendered from HTML with headless Chromium (Playwright). No image model.
+- Fonts, lockup: Taskmarket brand kit (gist 05b7371b @ af55554), SIL OFL fonts. Code MIT.
+- No user numbers, fees, earnings, partners or dates about Taskmarket anywhere; the 162/72-character figures are read from the public task itself.
+
+EARLIER ENTRIES
+- I looked at the 22 public entries listed on this task (file lists and sizes; contents are not downloadable). Most ship brief-linter.mjs at 2-6 KB plus rules/README/card. Mine differs in: a source on every rule that points to a public task code or kit line, testing against 130 real briefs so the requester's own briefs pass cleanly, negation handling, and a one-line npx install from a public repo.
