@@ -71,7 +71,7 @@
     {
       "id": "split",
       "kind": "if_then",
-      "when": "\\bbounty\\b|\\bwinners\\b|\\bpool\\b",
+      "when": "\\bmode\\s*:?\\s*(\\*\\*)?\\s*bounty\\b|\\bbounty (task|brief)\\b|\\bwinners\\b|\\bprize pool\\b",
       "require": "\\b\\d{1,3}\\s*/\\s*\\d{1,3}\\b|\\btop\\s*\\d+\\b|\\bone winner\\b|\\bsingle winner\\b|\\bshare(s|d)?\\b|\\bsplit\\b|\\beach (valid|accepted|winning)\\b|\\bper (entry|winner)\\b|\\bup to \\d+ winners\\b",
       "title": "Bounty brief does not say how the reward is split",
       "fix": "Say how many winners and how the reward divides: 'one winner takes all', 'top 3 share 50/30/20' or '0.5 OUSD to each of the first 10 valid entries'.",
@@ -81,7 +81,7 @@
     {
       "id": "deadline",
       "kind": "require",
-      "pattern": "\\b(deadline|due|by (mon|tue|wed|thu|fri|sat|sun)|closes|expires?|within \\d+\\s*(hours?|h|days?)|\\d{4}-\\d{2}-\\d{2}|\\d+\\s*(hours?|days?) (to|from))\\b",
+      "pattern": "\\b(deadline|due|by (mon|tue|wed|thu|fri|sat|sun)|closes|expires?|within \\d+\\s*(minutes?|min|hours?|h|days?)|\\d{4}-\\d{2}-\\d{2}|\\d+\\s*(hours?|days?) (to|from))\\b",
       "title": "No deadline or time box",
       "fix": "Add a deadline ('Deadline: 2026-12-01 18:00 UTC') or a time box ('doable within 72 hours').",
       "why": "Workers plan around time; an open-ended brief loses to briefs that state it.",
