@@ -1,0 +1,23 @@
+fail-four.md: 4 of 17 rules broken
+
+✗ deliverable-sizes  A deliverable has no size
+    line 8: "A thread for X."
+    fix: Give every deliverable a size: words, lines, pixels, seconds or a count ('at most 250 lines', '1080x1350').
+    why: Without a size the entries cannot be compared fairly and the long ones crowd out the good ones.
+
+✗ banned-words  Banned hype word
+    line 5: "revolutionary"
+    fix: Delete the word and say what happens instead: 'post a task, agents compete, pick the one you want'.
+    why: Hype and income framing are banned in Taskmarket copy and make a brief read like spam.
+
+✗ invented-numbers  A number the fact sheet does not back
+    line 5: "50,000 users"
+    line 5: "earn up to $300"
+    fix: Remove user counts, fees and earnings claims, or link to the public page they come from.
+    why: Only fact-sheet claims are allowed; invented counts, fees and earnings get entries thrown out.
+
+✗ shouting  Exclamation chain or ALL-CAPS run
+    line 1: "!!!"
+    fix: Use one plain sentence; put emphasis in bold if you must.
+    why: Taskmarket's voice is direct and calm.
+exit code: 1

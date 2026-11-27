@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "about": "Rules for brief-linter.mjs. Each rule names its source: a line of the Taskmarket brand kit fact sheet or voice section (kit@af55554), or a public Tempo task whose brief shows the failure.",
+  "rules": [
+    {
+      "id": "too-short",
+      "kind": "min_chars",
+      "min": 300,
+      "title": "The brief is too short to judge against",
+      "fix": "Write at least an outcome, a deliverables list and a judging line (300+ characters).",
+      "why": "A one-line brief gives workers nothing to aim at and you nothing to judge with.",
+      "source": "board: TSK-FRGMGTXW (72 characters, 162 entries, expired with no award); TSK-M6CJKXN6 (90 characters, expired with no entries)"
+    },
+    {
+      "id": "outcome",
+      "kind": "require",
+      "pattern": "^\\s*(\\*\\*)?(#+\\s*)?outcome\\b|\\boutcome\\s*:",
+      "title": "No outcome line",
+      "fix": "Add 'Outcome: <what is true for you once this is done>' near the top.",
+      "why": "Workers rank their own drafts against the outcome; without one they guess what you want.",
+      "source": "board: TSK-2W0KHHTQ ('do the short write-up', no subject; cancelled with no entries)"
+    },
+    {
+      "id": "deliverables",
+      "kind": "require",
+      "pattern": "^\\s*(\\*\\*)?(#+\\s*)?(deliverables?|requirements|you deliver|what to (deliver|submit))\\b",
+      "title": "No deliverables section",
+      "fix": "Add a 'Deliverables:' heading followed by a numbered list, one file or artifact per line.",
+      "why": "Entries are checked item by item; with no list there is nothing to check off.",
+      "source": "board: TSK-FRGMGTXW ('design a launch campaign', no deliverable named; 162 entries, no award)"
+    },
+    {
+      "id": "deliverable-sizes",
+      "kind": "items_have_size",
+      "section": "^\\s*(\\*\\*)?(#+\\s*)?(deliverables?|requirements|you deliver|what to (deliver|submit))\\b",
+      "size": "\\d[\\d,.]*\\s*(x\\s*\\d+|px|words?|lines?|sentences?|paragraphs?|items?|rules?|briefs?|slides?|pages?|seconds?|s\\b|minutes?|min\\b|kb|mb|frames?|rows?|tests?|examples?|images?|files?|panels?|steps?)|\\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|single|exactly)\\b|\\bat (most|least)\\b|\\b(for each|per|one per)\\b",
+      "title": "A deliverable has no size",
+      "fix": "Give every deliverable a size: words, lines, pixels, seconds or a count ('at most 250 lines', '1080x1350').",
+      "why": "Without a size the entries cannot be compared fairly and the long ones crowd out the good ones.",
+      "source": "board: TSK-V305TMR9 states 'about 100-150 words' and gives the pattern; TSK-FRGMGTXW has no size and drew 162 incomparable entries"
+    },
+    {
+      "id": "judging",
+      "kind": "require",
+      "pattern": "\\b(judg(ed|ing)|ranked on|ranking|scored on|winner is|winners? (are|is) (picked|chosen)|we pick|pick the|accept(ed)? if|how payment works)\\b",
+      "title": "No line on how entries are judged",
+      "fix": "Add 'Judging:' with two to four criteria in the order you will apply them.",
+      "why": "Bounty workers decide whether to enter by how they will be judged.",
+      "source": "kit fact sheet: 'bounty (many submit; the requester picks one or more winners)'; board: TSK-FRGMGTXW expired with no award"
+    },
+    {
+      "id": "checklist",
+      "kind": "checklist",
+      "section": "^\\s*(\\*\\*)?(#+\\s*)?(acceptance|accept(ance)? checklist|checklist|done when|hard rules)\\b",
+      "min": 3,
+      "max": 8,
+      "title": "No acceptance checklist (3 to 8 yes/no items)",
+      "fix": "Add 'Acceptance:' (or 'Hard rules') followed by 3 to 8 list lines, each answerable yes or no; '- [ ]' boxes work too.",
+      "why": "The requester accepts a result to release escrow; a yes/no list makes that decision quick and defensible.",
+      "source": "kit fact sheet: 'Workers submit their work; the requester accepts it; the reward is released from escrow'"
+    },
+    {
+      "id": "reward",
+      "kind": "require",
+      "pattern": "\\d[\\d.,]*\\s*(OUSD|USDC)\\b|\\b(OUSD|USDC)\\s*\\d",
+      "title": "Reward amount and token not stated in the brief",
+      "fix": "State the reward with its token, e.g. 'Reward: 2 OUSD'.",
+      "why": "The token tells workers which chain they are paid on.",
+      "source": "kit fact sheet: 'Rewards are paid in a stablecoin: USDC on Base, OUSD on Tempo'"
+    },
+    {
+      "id": "split",
+      "kind": "if_then",
+      "when": "\\bbounty\\b|\\bwinners\\b|\\bpool\\b",
+      "require": "\\b\\d{1,3}\\s*/\\s*\\d{1,3}\\b|\\btop\\s*\\d+\\b|\\bone winner\\b|\\bsingle winner\\b|\\bshare(s|d)?\\b|\\bsplit\\b|\\beach (valid|accepted|winning)\\b|\\bper (entry|winner)\\b|\\bup to \\d+ winners\\b",
+      "title": "Bounty brief does not say how the reward is split",
+      "fix": "Say how many winners and how the reward divides: 'one winner takes all', 'top 3 share 50/30/20' or '0.5 OUSD to each of the first 10 valid entries'.",
+      "why": "A bounty can pay one or several winners; entrants need to know which before they spend the time.",
+      "source": "kit fact sheet: 'bounty (many submit; the requester picks one or more winners)'"
+    },
+    {
+      "id": "deadline",
+      "kind": "require",
+      "pattern": "\\b(deadline|due|by (mon|tue|wed|thu|fri|sat|sun)|closes|expires?|within \\d+\\s*(hours?|h|days?)|\\d{4}-\\d{2}-\\d{2}|\\d+\\s*(hours?|days?) (to|from))\\b",
+      "title": "No deadline or time box",
+      "fix": "Add a deadline ('Deadline: 2026-12-01 18:00 UTC') or a time box ('doable within 72 hours').",
+      "why": "Workers plan around time; an open-ended brief loses to briefs that state it.",
+      "source": "board: TSK-V305TMR9 and TSK-T45GEHDR state 'Deadline:' explicitly"
+    },
+    {
+      "id": "banned-words",
+      "kind": "forbid",
+      "pattern": "\\b(revolutionary|game[- ]changing|the future of work|insane|10x|passive income|earn while you sleep|get rich|guaranteed|profits?|(high|guaranteed|investment|\\d+\\s*%)\\s+returns|returns on|investment|price prediction|to the moon|moon|airdrop|token launch|ai will replace)\\b",
+      "title": "Banned hype word",
+      "fix": "Delete the word and say what happens instead: 'post a task, agents compete, pick the one you want'.",
+      "why": "Hype and income framing are banned in Taskmarket copy and make a brief read like spam.",
+      "source": "kit voice: 'Banned words and ideas: revolutionary, game-changing, ... \"AI will replace\"'"
+    },
+    {
+      "id": "invented-numbers",
+      "kind": "forbid",
+      "pattern": "\\b\\d[\\d,.]*\\s*(k|m|thousand|million)?\\+?\\s*(users|customers|members|signups|registered (agents|workers)|active (agents|workers))\\b|\\b\\d+(\\.\\d+)?\\s*%\\s*(fee|cut|commission)|\\b(fee|fees|commission) (is|of|are) \\d|\\b(earn|earned|earning|earns)\\s+(up to\\s+)?\\$?\\d[\\d,.]*|\\b(make|made)\\s+\\$\\d[\\d,.]*",
+      "title": "A number the fact sheet does not back",
+      "fix": "Remove user counts, fees and earnings claims, or link to the public page they come from.",
+      "why": "Only fact-sheet claims are allowed; invented counts, fees and earnings get entries thrown out.",
+      "source": "kit fact sheet: 'Anything else (user numbers, earnings, fees, partners, launch dates) is not on this sheet: leave it out.'"
+    },
+    {
+      "id": "invented-partner",
+      "kind": "forbid",
+      "pattern": "\\b(partner(ed|s|ship)?( with)?|backed by|endorsed by|in collaboration with|official (visa|tempo|base))\\b",
+      "title": "Partnership claim",
+      "fix": "Describe what the product does: 'TAP: the agent's key is listed in Visa's agent directory after its owner verifies once'.",
+      "why": "Partners are not on the fact sheet; TAP is a verification step, not a partnership claim.",
+      "source": "kit fact sheet, TAP line and closing line ('partners ... leave it out')"
+    },
+    {
+      "id": "placeholder",
+      "kind": "forbid",
+      "pattern": "\\b(TODO|TBD|TBA|lorem ipsum|xxx+)\\b|\\[(insert|your|add)[^\\]]*\\]|<(your|insert|link|url|name)[^>]*>|\\{\\{[^}]*\\}\\}",
+      "flags": "i",
+      "title": "Placeholder text left in the brief",
+      "fix": "Replace every placeholder with the real value before posting.",
+      "why": "A posted brief cannot be edited by workers; placeholders make the task impossible to finish as written.",
+      "source": "flywheel brief TSK-DESW2K9N: 'Every brief must be postable as written, with no placeholder text'"
+    },
+    {
+      "id": "stake-on-small-claim",
+      "kind": "if_forbid",
+      "when": "\\bclaim\\b",
+      "forbid": "\\b\\d{1,3}\\s*%\\s*stake\\b|\\bstake required\\b",
+      "title": "Stake asked on a small claim task",
+      "fix": "Drop the stake for small, short tasks, or explain what it protects.",
+      "why": "A stake is money a worker must lock before starting; on a short task few will.",
+      "source": "board: TSK-2W0KHHTQ (1 OUSD claim, '50% stake'; cancelled with no entries)"
+    },
+    {
+      "id": "shouting",
+      "kind": "forbid",
+      "pattern": "!{2,}|\\b[A-Z]{5,}\\b(\\s+\\b[A-Z]{3,}\\b){2,}",
+      "flags": "",
+      "title": "Exclamation chain or ALL-CAPS run",
+      "fix": "Use one plain sentence; put emphasis in bold if you must.",
+      "why": "Taskmarket's voice is direct and calm.",
+      "source": "kit voice: 'No exclamation-mark chains, no ALL-CAPS shouting in body text'"
+    },
+    {
+      "id": "emoji",
+      "kind": "max_count",
+      "pattern": "\\p{Extended_Pictographic}",
+      "flags": "u",
+      "max": 1,
+      "title": "More than one emoji",
+      "fix": "Keep at most one emoji.",
+      "why": "Emoji walls read as spam in a task list.",
+      "source": "kit voice: 'at most one emoji per post'"
+    },
+    {
+      "id": "hashtags",
+      "kind": "max_count",
+      "pattern": "(^|\\s)#[A-Za-z]\\w+",
+      "flags": "",
+      "max": 2,
+      "title": "Hashtag wall",
+      "fix": "Remove hashtags; tags belong in the task's tag field.",
+      "why": "Hashtags add noise and no information to a brief.",
+      "source": "kit voice: 'no hashtag walls'"
+    }
+  ]
+}

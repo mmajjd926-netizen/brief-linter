@@ -1,0 +1,2 @@
+pass.md: passes all 17 rules.
+exit code: 0

@@ -1,0 +1,10 @@
+{
+  "name": "taskmarket-brief-linter",
+  "version": "1.0.0",
+  "description": "Check a Taskmarket task brief before you post it: every broken rule with a one-line fix and the reason.",
+  "type": "module",
+  "bin": { "brief-linter": "brief-linter.mjs" },
+  "files": ["brief-linter.mjs", "rules.json", "samples"],
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

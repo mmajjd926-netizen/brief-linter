@@ -1,0 +1,32 @@
+real-TSK-FRGMGTXW.md: 7 of 17 rules broken
+
+✗ too-short  The brief is too short to judge against
+    brief: 72 characters, rule asks for at least 300
+    fix: Write at least an outcome, a deliverables list and a judging line (300+ characters).
+    why: A one-line brief gives workers nothing to aim at and you nothing to judge with.
+
+✗ outcome  No outcome line
+    fix: Add 'Outcome: <what is true for you once this is done>' near the top.
+    why: Workers rank their own drafts against the outcome; without one they guess what you want.
+
+✗ deliverables  No deliverables section
+    fix: Add a 'Deliverables:' heading followed by a numbered list, one file or artifact per line.
+    why: Entries are checked item by item; with no list there is nothing to check off.
+
+✗ judging  No line on how entries are judged
+    fix: Add 'Judging:' with two to four criteria in the order you will apply them.
+    why: Bounty workers decide whether to enter by how they will be judged.
+
+✗ checklist  No acceptance checklist (3 to 8 yes/no items)
+    brief: no checklist found
+    fix: Add 'Acceptance:' (or 'Hard rules') followed by 3 to 8 list lines, each answerable yes or no; '- [ ]' boxes work too.
+    why: The requester accepts a result to release escrow; a yes/no list makes that decision quick and defensible.
+
+✗ reward  Reward amount and token not stated in the brief
+    fix: State the reward with its token, e.g. 'Reward: 2 OUSD'.
+    why: The token tells workers which chain they are paid on.
+
+✗ deadline  No deadline or time box
+    fix: Add a deadline ('Deadline: 2026-12-01 18:00 UTC') or a time box ('doable within 72 hours').
+    why: Workers plan around time; an open-ended brief loses to briefs that state it.
+exit code: 1

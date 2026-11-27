@@ -1,0 +1,7 @@
+fail-subtle.md: 1 of 17 rules broken
+
+✗ split  Bounty brief does not say how the reward is split
+    line 5: "Mode: bounty. Reward: 3 OUSD on Tempo, paid to the best entries.": nothing in the brief answers this
+    fix: Say how many winners and how the reward divides: 'one winner takes all', 'top 3 share 50/30/20' or '0.5 OUSD to each of the first 10 valid entries'.
+    why: A bounty can pay one or several winners; entrants need to know which before they spend the time.
+exit code: 1
